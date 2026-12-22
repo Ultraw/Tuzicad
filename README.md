@@ -1,21 +1,31 @@
 # Tuzicad · 兔子看图
 
 **Native. Lightweight. Offline-First.**  
-原生、轻量、离线优先的 macOS CAD 审图工具（基于 Rust、Swift 与 Metal 构建）。
+原生、轻量、离线优先的 macOS CAD 审图工具，支持天正对象解析、钢筋符号显示和 [OLE 表格导出 Excel](#将-ole-表格导出为-excel)。
 
-[官网占位：填入域名] · [架构与实验](docs/BENCHMARKS.md) · [天正兼容矩阵](docs/COMPATIBILITY.md) · [更新日志](docs/CHANGELOG.md) · [反馈与支持](mailto:support@tuzilab.work)
+[官方网站](https://tuzilab.work/) · [交互对照](https://tuzilab.work/#preview) · [实机截图](#实机截图导览) · [兼容矩阵](docs/COMPATIBILITY.md) · [更新日志](docs/CHANGELOG.md) · [反馈与支持](FEEDBACK.md)
 
----
+[![Mac 蓝底白图模式下的住宅标准层施工图，左侧为图层，右侧为图纸概览](docs/images/01-main-review-light.png)](https://tuzilab.work/)
 
-## 目录
+<details>
+<summary>同一张施工图在 iPad 和 iPhone 上的蓝底白图配色预览（模拟器）</summary>
 
-- [产品概述](#产品概述)
-- [核心特性](#核心特性)
-- [实机截图导览](#实机截图导览)
-- [系统要求与安装](#系统要求与安装)
-- [架构与基准测试](#架构与基准测试)
-- [已知边界与免责声明](#已知边界与免责声明)
-- [文档导航](#文档导航)
+<p align="center">
+  <img src="docs/images/hero-ipad.png" width="72%" alt="iPad 横屏预览住宅标准层的电梯、楼梯和相邻户型">
+  <img src="docs/images/hero-iphone.png" width="23%" alt="iPhone 竖屏预览同一张图的楼梯和电梯局部">
+</p>
+
+</details>
+
+## 将 OLE 表格导出为 Excel
+
+看图软件未解析 OLE 时，图纸中嵌入的 Excel 表格可能只剩外框。兔子看图能读出表头、单位和数值。选择「框选表格到 Excel」，连同外框选中整张表，预览后即可另存为可编辑的 `.xlsx` 文件。
+
+![同一视口的经济技术指标表。左侧未解析 OLE，只剩外框。右侧已读出表格内容](docs/images/04-ole-excel.png)
+
+这份经济技术指标表实测导出 **8 行 × 4 列**，保留了合并表头 `A1:D1`。可在 Excel 中核对建筑面积、容积率和停车位等指标。
+
+[下载 Excel 样表](https://tuzilab.work/assets/products/rabbit-cad/showcase/ole-table.xlsx?v=31588c4b) · [仓库内样表](examples/ole/ole-table.xlsx) · [在官网拖动对比](https://tuzilab.work/#preview)（选择「05 · OLE 表格提取」）
 
 ## 产品概述
 
@@ -30,8 +40,8 @@
 - **自研天正对象解析**：不依赖 Windows 天正环境或第三方转码插件，内部样本构件显示覆盖接近 99%（含 T30 V2）。
 - **内置中文大字体度量**：集成 11 种常用中文大字体标量度量，按需绘制汉字并保留西文与工程符号原始字形。
 - **绘图顺序与遮罩还原**：针对性修复 Wipeout、多重引线背景遮罩与 DrawOrder 顺序，减少黑框与填充压字。
-- **OLE 嵌入表格支持**：读取常见 OLE 指标表与说明表，支持白底、浅灰、深色与纯黑四底色显示。
-- **智能浅底与蓝图主题**：自动重映射亮色线条对比度，提供办公护眼浅灰底、工程蓝图与白纸模拟预览。
+- **OLE 嵌入表格**可直接显示图纸中的经济技术指标表、说明表和相关单位。
+- **四套底图主题**默认使用黑底原色，可切换至灰底护眼、蓝图模式或打印预览。
 - **基础测量与检索**：支持捕捉测距、面积计算、文字查找、图层开关与多布局切换。
 
 ### 专业版（Pro · 规划中，1.0 验收后上线）
@@ -41,19 +51,45 @@
 
 ## 实机截图导览
 
-> 以下图片均已由脱敏与自绘样图导出至 `docs/images/`，可直接用于对外仓库展示。
+### 天正对象与遮罩
 
-| 编号 | 视图 | 文件 | 说明 |
-|---|---|---|---|
-| `01` | 审图主界面 | ![审图主界面](docs/images/01-main-review-light.png) | 三栏原生布局、共享 Metal 画布、护眼浅灰底图 |
-| `02` | 天正对象解析对照 | ![天正解析对照](docs/images/02-tangent-compare.png) | 关闭 vs 开启自研天正对象预览（含墙体、门窗与楼梯） |
-| `03` | 遮罩与绘图顺序 | ![遮罩与绘图顺序](docs/images/03-wipeout-draworder.png) | 跳过 WIPEOUT vs 正确执行 DrawOrder 与遮罩分层 |
-| `04` | OLE 表格四底色 | ![OLE 表格四底色](docs/images/04-ole-4themes.png) | 白底、浅灰、深色与纯黑背景下的嵌入表格可读性 |
-| `05` | 图框分页与块统计 | ![图框分页与块统计](docs/images/05-titleblock-takeoff.png) | 3 个自绘图框自动分页及 113 → 111 同点扣重明细 |
-| `06` | 读取报告与诊断 | ![读取报告与诊断](docs/images/06-reading-report.png) | 异常对象汇总、缺失字体/外参提示与一致性修复副本 |
-| `08` | 界面深浅外观 | ![界面深浅外观](docs/images/08-interface-appearance.png) | 浅色与深色系统界面下固定护眼浅灰画布对比 |
-| `12` | 梁配筋符号恢复 | ![梁配筋符号恢复](docs/images/12-rebar-symbols.png) | 旧字型映射 6 处问号 vs 0.73.0 按 TSSD 字位恢复 |
-| `13` | 梁配筋实图局部 | ![梁配筋实图局部](docs/images/13-rebar-details.png) | 早期 SHX 试修局部对照（纵筋、箍筋、下划线） |
+同一张 DWG 局部，左侧关闭天正对象预览，右侧开启后可见墙体、门窗洞口和楼梯。
+
+![天正对象解析前后对照](docs/images/02-tangent-compare.png)
+
+同一处节点，左侧填充穿过标注，右侧按绘图顺序执行 WIPEOUT 遮罩，文字从填充中显露出来。
+
+![多重引线、填充与遮罩的绘图顺序对照](docs/images/03-wipeout-draworder.png)
+
+### 四套底图主题
+
+同一处住宅施工图局部，按从左到右、从上到下的顺序展示 **黑底原色（默认）**、**灰底护眼**、**蓝图模式**、**打印预览**。
+
+![黑底原色、灰底护眼、蓝图模式和打印预览的同视口对照](docs/images/07-drawing-grounds.png)
+
+窗口外观可以独立切换。下图固定使用灰底护眼，仅改变工具栏和侧栏的深浅。
+
+![灰底护眼画布下的浅色界面和深色界面](docs/images/08-interface-appearance.png)
+
+### 梁配筋与工程符号
+
+左侧有 6 处钢筋符号显示为问号。右侧按 TSSD 字族匹配字形后，梁纵筋、箍筋的级别与直径可以一起核对。
+
+![同一处梁配筋标注的字形恢复对照](docs/images/12-rebar-symbols.png)
+
+[查看两组梁配筋实图局部](docs/images/13-rebar-details.png) · [查看缺失 SHX 对 m²、m³ 和 ¥ 的影响](docs/images/09-missing-font.png)
+
+### 取景、分页与诊断
+
+| 最小视口锁定 | 远端图元预警 |
+| --- | --- |
+| ![连续缩小至下限后，主体保持可见](docs/images/10-minimum-view.png) | ![显示全部图元与优先显示主体的差异](docs/images/11-distant-objects.png) |
+| 缩小到下限时自动居中，保持图纸主体可见。 | 打开时优先显示主体，在读图日志中定位远端图元。 |
+
+| 图框分页与图块扣重 | 读取报告与一致性检查 |
+| --- | --- |
+| ![图框分页预览与同点扣重明细](docs/images/05-titleblock-takeoff.png) | ![读取报告与一致性检查窗口](docs/images/06-reading-report.png) |
+| 自动识别 3 个图框。113 个插入点中有 2 个同类同点重复项，扣重后为 111 个。 | 查看缺失字型、外部参照和异常对象，按需另存修复副本。 |
 
 ## 系统要求与安装
 
@@ -83,16 +119,11 @@ xattr -rd com.apple.quarantine /Applications/Tuzicad.app
 
 ## 已知边界与免责声明
 
-1. **只读范围**：当前仅提供显示、测量与审图复核，不含天正参数化编辑与原图无损写回。
+1. **原图只读**。看图、测量与表格提取均保留源文件，Excel 表格单独保存。
 2. **工程复核责任**：图纸版本、自定义代理对象、缺失字体、外部参照与单位设置均可能影响显示与统计结果。用于施工、计价或审图结论前，请以正式签发图纸为准并由专业人员复核。
 3. **隐私与数据**：普通看图默认本地离线执行，不上传原图。提交问题反馈时，请勿附带未经授权的工程文件或包含项目隐私的截图。
 4. **开源组件与许可**：基础 DWG 读取复用部分开源组件能力（如 `acadrust`）。随安装包提供离线“开源许可与对应源码”导出入口。
 
 ## 文档导航
 
-> 对外仓库建议按以下结构拆分，避免把内部研发回归流水账直接放进根目录 `README.md`：
-
-- `README.md`（本文件）：产品概述、视觉导览、安装与架构摘要
-- `docs/CHANGELOG.md`：各版本发布说明（由原内部日志脱敏迁出）
-- `docs/COMPATIBILITY.md`：天正与 DWG 兼容矩阵
-- `docs/BENCHMARKS.md`：性能基准与复测口径
+[版本记录](docs/CHANGELOG.md) · [图纸兼容矩阵](docs/COMPATIBILITY.md) · [性能基准](docs/BENCHMARKS.md) · [问题反馈](FEEDBACK.md) · [申请内测](https://tuzilab.work/#updates)
