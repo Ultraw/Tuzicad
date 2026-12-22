@@ -1,46 +1,98 @@
-<p align="center">
-  <img src="assets/tuzi.png" width="88" height="88" alt="兔子看图图标">
-</p>
-<h1 align="center">兔子看图 · Tuzicad</h1>
-<p align="center">
-  给用 Mac 核图的建筑师和工程师：打开天正 DWG，看清这次改图到底动了哪里。<br>
-  <sub>Native macOS DWG viewer for offline review, Tangent drawings, and revision checks.</sub>
-</p>
-<p align="center">
-  <a href="https://tuzilab.work/">官网</a>　·　
-  <a href="https://tuzilab.work/#updates">内测申请</a>　·　
-  <a href="COMPATIBILITY.md">兼容记录</a>　·　
-  <a href="FEEDBACK.md">反馈指南</a>
-</p>
+# Tuzicad · 兔子看图
 
-本仓库公开可复算的工程图解、五点坐标与独立脚本，无需安装客户端就能跑通一次改图复核。客户端目前处于内测阶段。
+**Native. Lightweight. Offline-First.**  
+原生、轻量、离线优先的 macOS CAD 审图工具（基于 Rust、Swift 与 Metal 构建）。
 
-## 改版图转了 90°、门宽没变，门洞到底动没动？
-
-新旧两版原点不同。按顺序看图：先用 A、B 两个轴网交点对齐，再用未参与对齐的 C 点复核整图，最后对比门洞两端 D、E。
-
-![平面图对齐示意：蓝色虚线为旧版门洞，橙色实线为新版门洞，两者净宽均为 900 mm，新版整体向右平移 300 mm。](examples/door-shift/overlay.svg)
-
-D、E 两端都向右移动了 **300 mm**，净宽仍是 **900 mm**。核图只量门宽很容易漏掉整体位移。
-
-[计算步骤](examples/door-shift/README.md)　·　[五点坐标 CSV](examples/door-shift/points.csv)　·　[Python 复算脚本](examples/door-shift/check.py)
-
-示例使用标准合成坐标，脚本直接读取 CSV，Python 3.9+ 零依赖即可运行。
-
-```sh
-python3 examples/door-shift/check.py
-```
-
-## 多端进度
-
-| 设备 | 适用场景与进展 |
-| --- | --- |
-| **Mac** | 桌面核图、测量与改图对照（Apple 芯片优先） |
-| **iPad** | 工地现场查节点与大图浏览（真机验证中） |
-| **iPhone** | 临时查尺寸与标注（小屏适配中） |
-
-想在 Mac 上试用客户端可前往[官网申请内测](https://tuzilab.work/#updates)；遇到图纸显示差异可查阅[兼容记录](COMPATIBILITY.md)。
+[官网占位：填入域名] · [架构与实验](docs/BENCHMARKS.md) · [天正兼容矩阵](docs/COMPATIBILITY.md) · [更新日志](docs/CHANGELOG.md) · [反馈与支持](mailto:support@tuzilab.work)
 
 ---
 
-**授权说明**：仅 [`examples/door-shift/check.py`](examples/door-shift/check.py) 采用 [MIT](examples/door-shift/LICENSE) 协议；[`points.csv`](examples/door-shift/README.md#使用范围) 允许署名复用（Ultraw / Tuzicad · 门洞位移合成示例）。客户端与自研内核闭源，品牌名称、插图与文案保留所有权利。
+## 目录
+
+- [产品概述](#产品概述)
+- [核心特性](#核心特性)
+- [实机截图导览](#实机截图导览)
+- [系统要求与安装](#系统要求与安装)
+- [架构与基准测试](#架构与基准测试)
+- [已知边界与免责声明](#已知边界与免责声明)
+- [文档导航](#文档导航)
+
+## 产品概述
+
+**Tuzicad（兔子看图）** 面向建筑、结构、机电与造价审图场景，致力于在 macOS 上提供无需虚拟机、无需 Windows 插件、离线只读打开 DWG 的原生体验。
+
+底层读取助手采用 Rust 编写，画布基于 Swift 与 Metal 渲染，并独立实现天正自定义对象解析方案（最新支持 **T30 V2** 构件显示）。所有常规看图与测量操作均在本机离线完成，不上传图纸内容，也不修改源 DWG 文件。
+
+## 核心特性
+
+### 基础版（Core Viewer · 规划免费开放）
+- **原生多格式只读打开**：支持 DWG、DXF、DWF、DWFx，集成 macOS 访达空格快速预览与缩略图。
+- **自研天正对象解析**：不依赖 Windows 天正环境或第三方转码插件，内部样本构件显示覆盖接近 99%（含 T30 V2）。
+- **内置中文大字体度量**：集成 11 种常用中文大字体标量度量，按需绘制汉字并保留西文与工程符号原始字形。
+- **绘图顺序与遮罩还原**：针对性修复 Wipeout、多重引线背景遮罩与 DrawOrder 顺序，减少黑框与填充压字。
+- **OLE 嵌入表格支持**：读取常见 OLE 指标表与说明表，支持白底、浅灰、深色与纯黑四底色显示。
+- **智能浅底与蓝图主题**：自动重映射亮色线条对比度，提供办公护眼浅灰底、工程蓝图与白纸模拟预览。
+- **基础测量与检索**：支持捕捉测距、面积计算、文字查找、图层开关与多布局切换。
+
+### 专业版（Pro · 规划中，1.0 验收后上线）
+- **交付与导出**：无水印多布局 PDF 批量导出、算量 Excel 明细底稿。
+- **审图与统计**：图框自动识别分页、图块智能识别与同点扣重、两点旋转配准叠图、跨布局意见报告。
+- **受控 MCP 接口**：面向 WorkBuddy / Codex 等外部工作流提供只读查询、定位高亮与辅助汇总能力（不导出全量底层解码几何流）。
+
+## 实机截图导览
+
+> 以下图片均已由脱敏与自绘样图导出至 `docs/images/`，可直接用于对外仓库展示。
+
+| 编号 | 视图 | 文件 | 说明 |
+|---|---|---|---|
+| `01` | 审图主界面 | ![审图主界面](docs/images/01-main-review-light.png) | 三栏原生布局、共享 Metal 画布、护眼浅灰底图 |
+| `02` | 天正对象解析对照 | ![天正解析对照](docs/images/02-tangent-compare.png) | 关闭 vs 开启自研天正对象预览（含墙体、门窗与楼梯） |
+| `03` | 遮罩与绘图顺序 | ![遮罩与绘图顺序](docs/images/03-wipeout-draworder.png) | 跳过 WIPEOUT vs 正确执行 DrawOrder 与遮罩分层 |
+| `04` | OLE 表格四底色 | ![OLE 表格四底色](docs/images/04-ole-4themes.png) | 白底、浅灰、深色与纯黑背景下的嵌入表格可读性 |
+| `05` | 图框分页与块统计 | ![图框分页与块统计](docs/images/05-titleblock-takeoff.png) | 3 个自绘图框自动分页及 113 → 111 同点扣重明细 |
+| `06` | 读取报告与诊断 | ![读取报告与诊断](docs/images/06-reading-report.png) | 异常对象汇总、缺失字体/外参提示与一致性修复副本 |
+| `08` | 界面深浅外观 | ![界面深浅外观](docs/images/08-interface-appearance.png) | 浅色与深色系统界面下固定护眼浅灰画布对比 |
+| `12` | 梁配筋符号恢复 | ![梁配筋符号恢复](docs/images/12-rebar-symbols.png) | 旧字型映射 6 处问号 vs 0.73.0 按 TSSD 字位恢复 |
+| `13` | 梁配筋实图局部 | ![梁配筋实图局部](docs/images/13-rebar-details.png) | 早期 SHX 试修局部对照（纵筋、箍筋、下划线） |
+
+## 系统要求与安装
+
+| 项目 | 要求 |
+|---|---|
+| **操作系统** | macOS 14.0（Sonoma）或更高版本 |
+| **处理器** | Apple Silicon（M 系列，优先支持） |
+| **当前状态** | 内部验证构建 `0.73.0`，尚未开放公开下载 |
+
+正式公证安装包发布后，将直接通过官网与 GitHub Releases 分发。若使用非 App Store 直发测试包且遇到 macOS Gatekeeper 首次启动提示，可将应用拖入「应用程序」后在终端执行：
+
+```bash
+xattr -rd com.apple.quarantine /Applications/Tuzicad.app
+```
+
+## 架构与基准测试
+
+以下为已归档的内部基准测试口径（不含任何第三方或真实项目隐私信息）：
+
+| 指标 | 构建对比 | 测试口径 | 结果 |
+|---|---|---|---|
+| **对象分页内存** | `0.56` → `0.57` | 467 张回归样本（其中 70 张触发分页），仅统计读取进程物理峰值中位数 | `170.35 MiB` → **`80.85 MiB`** |
+| **连续平移耗时** | `0.58` 合版 | 22 张高密度图三轮离屏平移 P95 中位数（未含显示刷新） | `5.00 ms` → **`3.64 ms`** |
+| **中文免 SHX** | `0.73.0` | 完整字库模式内置 11 种中文大字体标量度量，汉字按需绘制 | 已合入验证 |
+
+更多测试方法、慢例记录与天正兼容分类状态，请见 [docs/BENCHMARKS.md](docs/BENCHMARKS.md) 与 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
+
+## 已知边界与免责声明
+
+1. **只读范围**：当前仅提供显示、测量与审图复核，不含天正参数化编辑与原图无损写回。
+2. **工程复核责任**：图纸版本、自定义代理对象、缺失字体、外部参照与单位设置均可能影响显示与统计结果。用于施工、计价或审图结论前，请以正式签发图纸为准并由专业人员复核。
+3. **隐私与数据**：普通看图默认本地离线执行，不上传原图。提交问题反馈时，请勿附带未经授权的工程文件或包含项目隐私的截图。
+4. **开源组件与许可**：基础 DWG 读取复用部分开源组件能力（如 `acadrust`）。随安装包提供离线“开源许可与对应源码”导出入口。
+
+## 文档导航
+
+> 对外仓库建议按以下结构拆分，避免把内部研发回归流水账直接放进根目录 `README.md`：
+
+- `README.md`（本文件）：产品概述、视觉导览、安装与架构摘要
+- `docs/CHANGELOG.md`：各版本发布说明（由原内部日志脱敏迁出）
+- `docs/COMPATIBILITY.md`：天正与 DWG 兼容矩阵
+- `docs/BENCHMARKS.md`：性能基准与复测口径
