@@ -1,0 +1,44 @@
+name: 看图问题或案例纠错
+description: 用文字说明看到的问题，或描述复算结果与预期的差异。
+body:
+  - type: markdown
+    attributes:
+      value: "此处内容公开可见。请勿上传图纸、截图、字体、日志、诊断包或任何项目资料。涉及隐私或安全问题请联系 support@tuzilab.work。"
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题涉及哪一部分？
+      options:
+        - Mac
+        - iPad
+        - iPhone
+        - 公开案例或文档
+        - 其他建议
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 设备、系统与应用版本，或案例名称
+      placeholder: 例如 Mac、系统版本、应用构建号，或门洞位移算例
+  - type: textarea
+    id: steps
+    attributes:
+      label: 做了哪些操作？
+      description: 请用文字描述最短复现步骤，省去项目名称和文件路径。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期和实际有什么差别？
+      description: 如能重现，请说明重开后是否仍出现。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开内容确认
+      options:
+        - label: 我已检查内容，没有上传工程资料或个人信息。
+          required: true

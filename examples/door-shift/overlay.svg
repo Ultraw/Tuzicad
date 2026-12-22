@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-labelledby="title desc">
+<title id="title">门洞平移 300 mm</title>
+<desc id="desc">旧版和新版对齐后，A、B、C 三点重合。蓝色虚线是旧门，橙色实线是新门。</desc>
+<defs>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" x="90" y="60"><path d="M0 30V0H30" fill="none" stroke="#dae5e9" stroke-width="1"/></pattern>
+  <g id="point" stroke="#193c51" stroke-width="2" fill="#fff"><circle r="7"/><circle r="2" fill="#193c51"/></g>
+  <path id="leaf" d="M0 0V-90A90 90 0 0 1 90 0" fill="none" stroke-width="3"/>
+</defs>
+<rect width="1000" height="480" fill="#f6fafb"/>
+<rect x="30" y="30" width="720" height="420" fill="url(#grid)"/>
+<g stroke="#70909e" stroke-dasharray="14 5 2 5" fill="none">
+<path d="M90 36V444M690 36V444M66 60H714M66 420H714M66 240H714"/>
+</g>
+<g stroke="#1d3d51" fill="none" stroke-width="9"><path d="M90 420V60H690V420Z M90 240H270 M390 240H690"/></g>
+<g stroke="#266fcd" stroke-dasharray="7 4"><use href="#leaf" x="270" y="240"/><path d="M360 240H390" stroke-width="9"/></g>
+<g stroke="#d8581e"><use href="#leaf" x="300" y="240"/><path d="M270 240H300" stroke-width="9"/><path d="M270 136V108M300 136V108M270 116H300M275 111L265 121M305 111L295 121" fill="none" stroke-width="1.8"/></g>
+<path d="M300 252V290M390 252V290M300 280H390M305 275L295 285M395 275L385 285" stroke="#586f79" fill="none" stroke-width="1.6"/>
+<use href="#point" x="90" y="420"/><use href="#point" x="690" y="420"/><use href="#point" x="90" y="60"/>
+<g font-family="Arial, 'PingFang SC', sans-serif" fill="#193c51" font-size="19" font-weight="bold">
+<text x="55" y="426">A</text><text x="710" y="426">B</text><text x="55" y="66">C</text>
+<text x="314" y="122" fill="#b24117">+300</text><text x="345" y="306" text-anchor="middle">900</text>
+<text x="285" y="264" fill="#b24117">D</text><text x="397" y="264" fill="#b24117">E</text>
+<rect x="760" width="240" height="480" fill="#123044"/>
+<g fill="#f8fcff"><text x="786" y="65" font-size="16" fill="#a9c7d6" letter-spacing="2">TUZICAD  /  01</text>
+<text x="786" y="135" font-size="23">门洞右移</text><text x="784" y="185" font-size="43">300 <tspan font-size="21">mm</tspan></text>
+<text x="786" y="222" font-size="17" font-weight="normal">净宽保持 900 mm</text>
+<path d="M786 259H972" stroke="#456172"/>
+<path d="M786 301H841" stroke="#7fb3ff" stroke-width="3" stroke-dasharray="7 4"/><path d="M786 345H841" stroke="#ff9058" stroke-width="3"/>
+<text x="858" y="308">旧版</text><text x="858" y="352">新版</text>
+<text x="786" y="424" font-size="15" font-weight="normal" fill="#bad0dc">合成示意 · 单位 mm</text></g></g>
+</svg>
