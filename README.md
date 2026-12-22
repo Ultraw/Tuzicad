@@ -5,14 +5,14 @@
 
 [官方网站](https://tuzilab.work/) · [交互对照](https://tuzilab.work/#preview) · [实机截图](#实机截图导览) · [兼容矩阵](docs/COMPATIBILITY.md) · [更新日志](docs/CHANGELOG.md) · [反馈与支持](FEEDBACK.md)
 
-[![Mac 蓝底白图模式下的住宅标准层施工图，左侧为图层，右侧为图纸概览](docs/images/01-main-review-light.png)](https://tuzilab.work/)
+[![Mac 蓝底白图模式下的楼梯剖面大样，左侧为图层，右侧为图纸概览](docs/images/01-main-review-light.png)](https://tuzilab.work/)
 
 <details>
-<summary>同一张施工图在 iPad 和 iPhone 上的蓝底白图配色预览（模拟器）</summary>
+<summary>iPad 与 iPhone 横竖屏取景示意（裁自 Mac 画布）</summary>
 
 <p align="center">
-  <img src="docs/images/hero-ipad.png" width="72%" alt="iPad 横屏预览住宅标准层的电梯、楼梯和相邻户型">
-  <img src="docs/images/hero-iphone.png" width="23%" alt="iPhone 竖屏预览同一张图的楼梯和电梯局部">
+  <img src="docs/images/hero-ipad.png" width="72%" alt="楼梯剖面大样横屏取景">
+  <img src="docs/images/hero-iphone.png" width="23%" alt="楼梯休息平台竖屏取景">
 </p>
 
 </details>
