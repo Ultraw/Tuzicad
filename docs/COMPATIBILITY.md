@@ -14,7 +14,7 @@
 
 ## 对照样图
 
-- [天正对象](images/02-tangent-compare.png)取自脱敏的局部 DWG。左右使用同一读取器，分别关闭、开启天正对象显示。图中尺寸为另绘的定位参照，样本的天正小版本未确认。
+- [天正对象对照](images/02-tangent-compare.png)取自 2023 年住宅施工图的楼梯间。两图使用同一份 DWG、同一视口和相同的图层设置，仅切换天正对象预览。墙体填充、门窗编号和尺寸标注均来自原图。可分别放大查看[关闭预览](images/ba-tangent-before.png)和[开启预览](images/ba-tangent-after.png)的画面。
 - [遮罩与绘图顺序](images/03-wipeout-draworder.png)使用自绘节点。左侧在绘制时跳过 WIPEOUT，复现填充穿过文字的现象。右侧按图元顺序绘制遮罩和标注。
 - [OLE 解析对照](images/04-ole-excel.png)使用同一份示例指标表。左侧不绘制嵌入表格，只剩外框，右侧显示完整表格。用「框选表格到 Excel」导出的[样表](../examples/ole/ole-table.xlsx)为 8 行 × 4 列，表头合并范围为 `A1:D1`。
 - [图框与统计](images/05-titleblock-takeoff.png)展示 3 个自绘图框。统计范围为全图，113 个原始插入点中有 2 个同类同点重复项，扣重后为 111 个。
