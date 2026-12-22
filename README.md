@@ -8,7 +8,7 @@
 [![Mac 蓝底白图模式下的楼梯剖面大样，左侧为图层，右侧为图纸概览](docs/images/01-main-review-light.png)](https://tuzilab.work/)
 
 <details>
-<summary>iPad 与 iPhone 界面示意（图纸取自 Mac 画布）</summary>
+<summary>iPad 与 iPhone 界面预览</summary>
 
 <p align="center">
   <img src="docs/images/hero-ipad.png" width="72%" alt="楼梯剖面大样横屏取景">
