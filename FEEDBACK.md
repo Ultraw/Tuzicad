@@ -1,15 +1,21 @@
-# 反馈看图问题
+# 反馈指南
 
-**GitHub Issues 对所有人公开。** 请只描述现象，省去工程名、人名、完整文件路径和客户信息。请勿附带 DWG、外参、字体、工程截图、日志或诊断包。
+看图显示异常、示例数据纠错或功能建议都欢迎提交。提交前先搜一下[已有 Issue](https://github.com/Ultraw/Tuzicad/issues)，避免重复建单。
 
-[提交看图问题或案例纠错](https://github.com/Ultraw/Tuzicad/issues/new/choose)　·　[查看已有反馈](https://github.com/Ultraw/Tuzicad/issues)
+## 提交内容建议
 
-## 一个便于复现的例子
+- **环境或案例名**：设备型号、系统版本、应用版本或案例路径
+- **复现步骤**：从打开图纸到看到问题的最短动作
+- **预期与实际结果**：对照出图 PDF 或图纸应有的表现，以及重开文件后是否稳定复现
 
-> 在 Mac 上打开一张天正建筑图，切到模型空间，放大相邻的两个门洞。对照同版 PDF，左侧洞口的墙线应断开，实际有一根线穿过门扇。重开仍出现，暂时只在这一张图遇到。
+> 示例：macOS 15.x / MacBook Pro M3 / 兔子看图 内测版。打开建筑平面图视口 A，放大到东侧楼梯间时引线文字换行偏移；期望与出图 PDF 一致，实际第二行数字右移；重开文件后可稳定复现。
 
-请一并注明设备、系统、应用构建号或示例脚本版本。反馈合成案例时，写出修改了哪一行数据、预期结果和实际结果即可。
+公开提交前请确认：GitHub Issue 所有人可见，请仅提交脱敏后的文字描述。工程原图、截图、日志、项目名称及个人信息请留在本地；需要提供敏感排查资料请改发邮件至 [support@tuzilab.work](mailto:support@tuzilab.work)。
 
-如涉及隐私或安全问题，请通过邮件联系 support@tuzilab.work，首封邮件只发文字。申请内测请走[官网入口](https://tuzilab.work/#updates)，注明设备和系统版本。
+[提交反馈](https://github.com/Ultraw/Tuzicad/issues/new/choose)
 
-[兼容性记录](COMPATIBILITY.md) · [回到首页](README.md)
+## 其他入口
+
+- [申请内测 → 前往官网 #updates](https://tuzilab.work/#updates)
+- [查看已知问题与排查方法 → 查阅 COMPATIBILITY.md](COMPATIBILITY.md)
+- [回到首页](README.md)

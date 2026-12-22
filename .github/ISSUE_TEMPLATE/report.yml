@@ -1,9 +1,9 @@
-name: 看图问题或案例纠错
-description: 用文字说明看到的问题，或描述复算结果与预期的差异。
+name: "看图反馈 / 案例与文档建议"
+description: "适用于 Mac、iPad、iPhone 客户端反馈、门洞示例纠错及文档补充。"
 body:
   - type: markdown
     attributes:
-      value: "此处内容公开可见。请勿上传图纸、截图、字体、日志、诊断包或任何项目资料。涉及隐私或安全问题请联系 support@tuzilab.work。"
+      value: "公开提交前请确认：GitHub Issue 所有人可见，请仅提交脱敏后的文字描述。工程原图、截图、日志、项目名称及个人信息请留在本地；需要提供敏感排查资料请改发邮件至 support@tuzilab.work。"
   - type: dropdown
     id: area
     attributes:
@@ -19,20 +19,22 @@ body:
   - type: input
     id: version
     attributes:
-      label: 设备、系统与应用版本，或案例名称
-      placeholder: 例如 Mac、系统版本、应用构建号，或门洞位移算例
+      label: "环境或案例名"
+      description: "设备、系统、版本或案例路径"
+    validations:
+      required: false
   - type: textarea
     id: steps
     attributes:
-      label: 做了哪些操作？
-      description: 请用文字描述最短复现步骤，省去项目名称和文件路径。
+      label: "复现步骤"
+      description: "从打开图纸到看到问题的动作"
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
-      label: 预期和实际有什么差别？
-      description: 如能重现，请说明重开后是否仍出现。
+      label: "预期与实际结果"
+      description: "对照 PDF 或图纸应有的表现"
     validations:
       required: true
   - type: checkboxes

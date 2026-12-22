@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 申请内测
-    url: https://tuzilab.work/#updates
-    about: 请从官网了解进度并申请内测，无需提交图纸。
-  - name: 兼容性与常见问题
-    url: https://github.com/Ultraw/Tuzicad/blob/main/COMPATIBILITY.md
-    about: 查看天正门窗、混排文字和外部参照的检查方法。
+  - name: "申请内测"
+    url: "https://tuzilab.work/#updates"
+    about: "前往官网 #updates"
+  - name: "查看已知问题与排查方法"
+    url: "https://github.com/Ultraw/Tuzicad/blob/main/COMPATIBILITY.md"
+    about: "查阅 COMPATIBILITY.md"
