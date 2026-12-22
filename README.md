@@ -11,8 +11,8 @@
 <summary>iPad 与 iPhone 界面预览</summary>
 
 <p align="center">
-  <img src="docs/images/hero-ipad.png" width="72%" alt="楼梯剖面大样横屏取景">
-  <img src="docs/images/hero-iphone.png" width="23%" alt="楼梯休息平台竖屏取景">
+  <img src="docs/images/hero-ipad.png" width="72%" alt="iPad 横屏查看楼梯剖面大样">
+  <img src="docs/images/hero-iphone.png" width="23%" alt="iPhone 竖屏查看楼梯休息平台">
 </p>
 
 </details>
@@ -53,21 +53,21 @@
 
 ### 天正对象与遮罩
 
-取自同一张住宅施工图。左侧关闭天正对象预览，右侧开启后可见楼梯踏步、门窗编号和尺寸标注。
+左侧关闭天正对象预览，右侧开启后可见楼梯踏步、门窗编号和尺寸标注。
 
-![同一张住宅施工图的楼梯间，关闭和开启天正对象预览的对照](docs/images/02-tangent-compare.png)
+![楼梯间关闭和开启天正对象预览的对照](docs/images/02-tangent-compare.png)
 
-同一处节点，左侧填充穿过标注，右侧按绘图顺序执行 WIPEOUT 遮罩，文字从填充中显露出来。
+WIPEOUT 遮罩按绘图顺序生效，避免填充线穿过标注文字。
 
 ![多重引线、填充与遮罩的绘图顺序对照](docs/images/03-wipeout-draworder.png)
 
 ### 四套底图主题
 
-同一处住宅施工图局部，按从左到右、从上到下的顺序展示 **黑底原色（默认）**、**灰底护眼**、**蓝图模式**、**打印预览**。
+底图可切换为 **黑底原色（默认）**、**灰底护眼**、**蓝图模式**、**打印预览**。
 
 ![黑底原色、灰底护眼、蓝图模式和打印预览的同视口对照](docs/images/07-drawing-grounds.png)
 
-窗口外观可以独立切换。下图固定使用灰底护眼，仅改变工具栏和侧栏的深浅。
+工具栏和侧栏可独立切换浅色或深色，图纸配色保持不变。
 
 ![灰底护眼画布下的浅色界面和深色界面](docs/images/08-interface-appearance.png)
 
@@ -77,9 +77,9 @@
 
 ![同一处梁配筋标注的字形恢复对照](docs/images/12-rebar-symbols.png)
 
-[查看两组梁配筋实图局部](docs/images/13-rebar-details.png) · [查看缺失 SHX 对 m²、m³ 和 ¥ 的影响](docs/images/09-missing-font.png)
+[查看两组梁配筋标注](docs/images/13-rebar-details.png) · [查看缺失 SHX 对 m²、m³ 和 ¥ 的影响](docs/images/09-missing-font.png)
 
-### 取景、分页与诊断
+### 视口、分页与诊断
 
 | 最小视口锁定 | 远端图元预警 |
 | --- | --- |
@@ -106,8 +106,6 @@ xattr -rd com.apple.quarantine /Applications/Tuzicad.app
 ```
 
 ## 架构与基准测试
-
-以下为已归档的内部基准测试口径（不含任何第三方或真实项目隐私信息）：
 
 | 指标 | 构建对比 | 测试口径 | 结果 |
 |---|---|---|---|

@@ -12,25 +12,25 @@
 | OLE 嵌入对象 | 读取图纸中嵌入的 Excel 表格。框选完整表格后可预览并另存为 `.xlsx`。 | 框选时包含四条外边，避开相邻图线。导出后核对合并单元格、单位和数值。公式读取文件中保存的结果，缺少缓存时应回原表核对。 |
 | 图框与分页 | 后台识别图框，支持横竖混排、白纸模拟和独立打印预览。 | 核对图名、图号、页序与四边裁切。用已知长度复核比例。缺少独立图名时，自动核对可能不完整。 |
 
-## 对照样图
+## 功能对照
 
-- [天正对象对照](images/02-tangent-compare.png)取自 2023 年住宅施工图的楼梯间。两图使用同一份 DWG、同一视口和相同的图层设置，仅切换天正对象预览。墙体填充、门窗编号和尺寸标注均来自原图。可分别放大查看[关闭预览](images/ba-tangent-before.png)和[开启预览](images/ba-tangent-after.png)的画面。
-- [遮罩与绘图顺序](images/03-wipeout-draworder.png)使用自绘节点。左侧在绘制时跳过 WIPEOUT，复现填充穿过文字的现象。右侧按图元顺序绘制遮罩和标注。
-- [OLE 解析对照](images/04-ole-excel.png)使用同一份示例指标表。左侧不绘制嵌入表格，只剩外框，右侧显示完整表格。用「框选表格到 Excel」导出的[样表](../examples/ole/ole-table.xlsx)为 8 行 × 4 列，表头合并范围为 `A1:D1`。
-- [图框与统计](images/05-titleblock-takeoff.png)展示 3 个自绘图框。统计范围为全图，113 个原始插入点中有 2 个同类同点重复项，扣重后为 111 个。
-- [读取报告与一致性检查](images/06-reading-report.png)并列展示同一张自绘 DXF 的两个窗口。示例故意缺少外参和字型，便于查看诊断项。
+- [天正对象对照](images/02-tangent-compare.png) 对比[关闭预览](images/ba-tangent-before.png)与[开启预览](images/ba-tangent-after.png)时楼梯踏步、门窗编号和尺寸标注的显示差异。
+- [遮罩与绘图顺序](images/03-wipeout-draworder.png) 按绘图顺序处理 WIPEOUT 遮罩，避免填充线穿过标注文字。
+- [OLE 解析对照](images/04-ole-excel.png) 未解析 OLE 时只显示外框，解析后可查看完整表格。用「框选表格到 Excel」导出的[样表](../examples/ole/ole-table.xlsx)为 8 行 × 4 列，表头合并范围为 `A1:D1`。
+- [图框与统计](images/05-titleblock-takeoff.png) 自动识别 3 个图框并分页。统计范围为全图，113 个原始插入点中有 2 个同类同点重复项，扣重后为 111 个。
+- [读取报告与一致性检查](images/06-reading-report.png) 查看缺失的外部参照和字型，定位异常对象。
 
 看图与检查保持原图只读。生成修复副本需要单独操作，DWG 副本只保留重建的可见二维模型。发现显示差异时，可通过[邮件](mailto:support@tuzilab.work)提供软件版本、图纸来源版本、构件类型与脱敏局部。
 
 ## 结构配筋与工程单位
 
-- [梁配筋标注](images/12-rebar-symbols.png)用同一张自绘 DXF 对照两套字型映射。旧规则未识别 TSSD 的 U+E530、U+E532 和 U+E533，6 处钢筋符号显示为方框问号。0.73.0 在对应字族内分别匹配 130、132 和 133 号字形。相同编码在其他字族中可能有不同含义。
-- [两组梁配筋实图局部](images/13-rebar-details.png)来自早期 SHX 试修记录。左侧为当时的旧映射，右侧为同一视口的试修结果。可放大核对纵筋、箍筋、竖排标注和下划线。
-- [工程量与材料费](images/09-missing-font.png)使用同一份自绘表格。左侧缺少指定的小字体，右侧补齐配套 SHX 后重新打开。可见 m²、m³ 和 ¥ 的差异。
+- [梁配筋标注](images/12-rebar-symbols.png) 旧规则未识别 TSSD 的 U+E530、U+E532 和 U+E533，6 处钢筋符号显示为方框问号。0.73.0 在对应字族内分别匹配 130、132 和 133 号字形。相同编码在其他字族中可能有不同含义。
+- [两组梁配筋标注](images/13-rebar-details.png) 对比 SHX 字形映射修正前后的纵筋、箍筋、竖排标注和下划线。
+- [工程量与材料费](images/09-missing-font.png) 左侧缺少指定的小字体，右侧补齐配套 SHX 后重新打开。可见 m²、m³ 和 ¥ 的差异。
 
-## 取景与配色
+## 视口与配色
 
-- [最小视口锁定](images/10-minimum-view.png)使用同一处施工图局部连续缩小。左侧模拟无下限缩放，右侧到达下限后将主体居中。
-- [远端图元预警](images/11-distant-objects.png)在脱敏施工图局部加入一个远端图元。打开图纸时优先显示主体，可在读图日志里查看全部或逐个定位。
+- [最小视口锁定](images/10-minimum-view.png) 缩小到下限时自动居中，保持图纸主体可见。
+- [远端图元预警](images/11-distant-objects.png) 打开图纸时优先显示主体，可在读图日志里查看全部或逐个定位。
 - [四套底图主题](images/07-drawing-grounds.png)依次为[黑底原色（默认）](images/ground-black.png)、[灰底护眼](images/ground-gray.png)、[蓝图模式](images/ground-blueprint.png)和[打印预览](images/ground-print.png)。
 - [界面外观](images/08-interface-appearance.png)使用灰底护眼，独立切换浅色与深色界面。
