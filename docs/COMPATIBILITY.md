@@ -2,7 +2,7 @@
 
 [官网兼容矩阵](https://tuzilab.work/lab/compat/tangent.html) · [版本记录](CHANGELOG.md) · [性能基准](BENCHMARKS.md)
 
-以 Mac 0.73.0 为观察版本。对照时选用同一版 DWG 与出图 PDF 或同源 T3，先对齐楼层、视口和比例，再检查下列五项。
+下表保留 Mac 0.73.0 的验证范围。Mac 0.122.0 与 iPad 0.1.8 的本轮实测见[版本记录](CHANGELOG.md)。对照时选用同一版 DWG 与出图 PDF 或同源 T3，先对齐楼层、视口和比例，再检查下列五项。
 
 | 类别 | 已覆盖的场景 | 重点复核与已知限制 |
 | --- | --- | --- |
